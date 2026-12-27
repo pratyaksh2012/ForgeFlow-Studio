@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ff-bg: #f4f6f9;
+  --ff-surface: #ffffff;
+  --ff-surface-alt: #edf0f5;
+  --ff-surface-elevated: #ffffff;
+  --ff-hover: #e5e9f0;
+  --ff-border: #d8dee7;
+  --ff-border-subtle: #e6ebf1;
+  --ff-text: #111827;
+  --ff-text-muted: #4b5563;
+  --ff-text-subtle: #6b7280;
+  --ff-accent: #2563eb;
+  --ff-accent-hover: #1d4ed8;
+  --ff-accent-soft: rgba(37, 99, 235, 0.1);
+  --ff-violet: #7c3aed;
+  --ff-cyan: #0891b2;
+  --ff-success: #059669;
+  --ff-warning: #d97706;
+  --ff-danger: #dc2626;
+  --ff-editor-bg: #ffffff;
+  --ff-gutter-bg: #f8fafc;
+  --ff-scrollbar-thumb: #c4ccd8;
+  --ff-scrollbar-thumb-hover: #9aa6b8;
+  --ff-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --ff-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --ff-bg: #080a0f;
+  --ff-surface: #0e1118;
+  --ff-surface-alt: #131720;
+  --ff-surface-elevated: #171c27;
+  --ff-hover: #1d2332;
+  --ff-border: #222938;
+  --ff-border-subtle: #191f2b;
+  --ff-text: #e6eaf2;
+  --ff-text-muted: #a1abbd;
+  --ff-text-subtle: #6f7a90;
+  --ff-accent: #3b82f6;
+  --ff-accent-hover: #60a5fa;
+  --ff-accent-soft: rgba(59, 130, 246, 0.16);
+  --ff-violet: #8b5cf6;
+  --ff-cyan: #06b6d4;
+  --ff-success: #10b981;
+  --ff-warning: #f59e0b;
+  --ff-danger: #ef4444;
+  --ff-editor-bg: #0b0e14;
+  --ff-gutter-bg: #0d1017;
+  --ff-scrollbar-thumb: #2a3245;
+  --ff-scrollbar-thumb-hover: #3d4862;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  max-width: 100vw;
+  margin: 0;
+  padding: 0;
+  background-color: var(--ff-bg);
+  color: var(--ff-text);
+  font-family: var(--ff-font-sans);
+  overflow: hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom sleek IDE scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--ff-scrollbar-thumb);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ff-scrollbar-thumb-hover);
+}
+
+/* Utility classes wired to semantic theme tokens */
+.ff-bg { background-color: var(--ff-bg); }
+.ff-surface { background-color: var(--ff-surface); }
+.ff-surface-alt { background-color: var(--ff-surface-alt); }
+.ff-surface-elevated { background-color: var(--ff-surface-elevated); }
+.ff-border { border-color: var(--ff-border); }
+.ff-border-subtle { border-color: var(--ff-border-subtle); }
+.ff-text { color: var(--ff-text); }
+.ff-text-muted { color: var(--ff-text-muted); }
+.ff-text-subtle { color: var(--ff-text-subtle); }
+.ff-accent-text { color: var(--ff-accent); }
+.ff-accent-bg { background-color: var(--ff-accent); }
+.ff-accent-soft { background-color: var(--ff-accent-soft); }
+.ff-hover:hover { background-color: var(--ff-hover); }
+.ff-mono { font-family: var(--ff-font-mono); font-variant-numeric: tabular-nums; }
+
+/* CodeMirror sizing & clean integration */
+.cm-editor {
+  height: 100% !important;
+  outline: none !important;
+  background-color: var(--ff-editor-bg) !important;
+}
+
+.cm-editor .cm-scroller {
+  overflow: auto !important;
+  font-family: var(--ff-editor-font, 'JetBrains Mono', monospace) !important;
+  font-size: var(--ff-editor-font-size, 13px) !important;
+  line-height: 1.6 !important;
+}
+
+.cm-editor .cm-gutters {
+  background-color: var(--ff-gutter-bg) !important;
+  border-right: 1px solid var(--ff-border-subtle) !important;
+  color: var(--ff-text-subtle) !important;
+}
+
+.cm-editor .cm-activeLineGutter {
+  color: var(--ff-text) !important;
+  background-color: var(--ff-accent-soft) !important;
+}
+
+.cm-editor .cm-panels {
+  background-color: var(--ff-surface) !important;
+  color: var(--ff-text) !important;
+  border-color: var(--ff-border) !important;
+}
+
+.cm-editor .cm-textfield {
+  background-color: var(--ff-bg) !important;
+  color: var(--ff-text) !important;
+  border: 1px solid var(--ff-border) !important;
+  border-radius: 4px !important;
+  padding: 2px 6px !important;
+}
+
+.cm-editor .cm-button {
+  background-image: none !important;
+  background-color: var(--ff-surface-alt) !important;
+  color: var(--ff-text) !important;
+  border: 1px solid var(--ff-border) !important;
+  border-radius: 4px !important;
+  padding: 2px 8px !important;
+  cursor: pointer;
+}
+
+.cm-editor .cm-button:hover {
+  background-color: var(--ff-hover) !important;
+}
+
+.cm-editor .cm-tooltip {
+  background-color: var(--ff-surface-elevated) !important;
+  color: var(--ff-text) !important;
+  border: 1px solid var(--ff-border) !important;
+  border-radius: 6px !important;
+}
+
+/* Smooth focus visible rings */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ff-accent);
+  outline-offset: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

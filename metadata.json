@@ -1,0 +1,6 @@
+{
+  "name": "FORGEFLOW",
+  "description": "Browser-based software development studio with a real CodeMirror editor, file explorer, live sandboxed preview, visual website builder, local version history, asset manager, and diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
