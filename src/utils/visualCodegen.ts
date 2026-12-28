@@ -1,8 +1,8 @@
 import type { VisualBlock, VisualBlockStyle, VisualBlockType } from '../types/ide';
 import { createId } from './id';
 
-const HERO_IMG = '/src/assets/images/template_landing_hero_1798373737965.jpg';
-const WORK_IMG = '/src/assets/images/template_portfolio_shot_1798373736807.jpg';
+const HERO_IMG = './src/assets/images/template_landing_hero_1798373737965.jpg';
+const WORK_IMG = './src/assets/images/template_portfolio_shot_1798373736807.jpg';
 
 export function defaultStyleForType(type: VisualBlockType): VisualBlockStyle {
   const base: VisualBlockStyle = {

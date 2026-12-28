@@ -139,16 +139,23 @@ export function bundleProjectPreview(project: Project, assets: AssetItem[]): {
 
   // Inline uploaded assets referenced via src="assets/..." or src="images/..."
   html = html.replace(/src=["']([^"']+)["']/gi, (full, src) => {
-    if (/^(https?:|data:|\/src\/assets\/)/i.test(src)) return full;
+    if (/^(https?:|data:|\/?\.?\/?src\/assets\/)/i.test(src)) return full;
     const dataUrl = resolveAssetUrl(assets, project.id, src);
     return dataUrl ? `src="${dataUrl}"` : full;
   });
 
-  // Replace relative /src/assets/ paths with absolute current origin so sandboxed null-origin srcDoc iframe loads them safely
+  // Replace relative ./src/assets/ or /src/assets/ paths with absolute URLs resolved against current app base so sandboxed null-origin srcDoc iframe loads them on both root domains and GitHub Pages subpaths
   if (typeof window !== 'undefined') {
-    const origin = window.location.origin;
-    html = html.replace(/src=["'](\/src\/assets\/[^"']+)["']/gi, (_, p) => `src="${origin}${p}"`);
-    html = html.replace(/url\(["']?(\/src\/assets\/[^"')]+)["']?\)/gi, (_, p) => `url("${origin}${p}")`);
+    const baseHref = window.location.href.split('#')[0].split('?')[0];
+    const baseDir = baseHref.endsWith('/') ? baseHref : baseHref.slice(0, baseHref.lastIndexOf('/') + 1);
+    html = html.replace(/src=["'](\.?\/?src\/assets\/[^"']+)["']/gi, (_, p) => {
+      const clean = p.replace(/^\.?\//, '');
+      return `src="${baseDir}${clean}"`;
+    });
+    html = html.replace(/url\(["']?(\.?\/?src\/assets\/[^"')]+)["']?\)/gi, (_, p) => {
+      const clean = p.replace(/^\.?\//, '');
+      return `url("${baseDir}${clean}")`;
+    });
   }
 
   // Inject console & error bridge right after <head> (or prepend)

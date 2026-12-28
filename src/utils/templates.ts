@@ -2,9 +2,9 @@ import type { AssetItem, Project, ProjectFile, ProjectTemplate } from '../types/
 import { createId, getBaseName } from './id';
 import { detectLanguage } from './fileIcons';
 
-const HERO_IMG = '/src/assets/images/template_landing_hero_1798373737965.jpg';
-const WORK_IMG = '/src/assets/images/template_portfolio_shot_1798373736807.jpg';
-const AVATAR_IMG = '/src/assets/images/template_asset_avatar_1798373738350.jpg';
+const HERO_IMG = './src/assets/images/template_landing_hero_1798373737965.jpg';
+const WORK_IMG = './src/assets/images/template_portfolio_shot_1798373736807.jpg';
+const AVATAR_IMG = './src/assets/images/template_asset_avatar_1798373738350.jpg';
 
 export const STARTER_TEMPLATES: ProjectTemplate[] = [
   {

@@ -130,7 +130,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                       {menuItem('Import Project ZIP', undefined, onImportZip)}
                       {menuItem('Export Active Project ZIP', undefined, onExportZip)}
                       <a
-                        href="/forgeflow-studio.zip"
+                        href="./forgeflow-studio.zip"
                         download="forgeflow-studio.zip"
                         onClick={() => setOpenMenu(null)}
                         className="flex w-full items-center justify-between gap-4 px-3 py-1.5 text-left text-xs ff-text ff-hover transition-colors"
@@ -247,15 +247,29 @@ export const TopBar: React.FC<TopBarProps> = ({
             <ChevronDown className="h-3 w-3 shrink-0 opacity-70" />
           </button>
           {openMenu === 'download' && (
-            <div className="absolute right-0 top-full mt-1 w-60 rounded-lg border ff-border ff-surface-elevated py-1.5 shadow-xl z-50">
+            <div className="absolute right-0 top-full mt-1 w-64 rounded-lg border ff-border ff-surface-elevated py-1.5 shadow-xl z-50">
               <a
-                href="/forgeflow-studio.zip"
+                href="./forgeflow-github-pages.zip"
+                download="forgeflow-github-pages.zip"
+                onClick={() => setOpenMenu(null)}
+                className="flex w-full flex-col gap-0.5 px-3 py-2 text-left ff-hover transition-colors"
+              >
+                <span className="text-xs font-semibold text-emerald-500 dark:text-emerald-400">
+                  GitHub-Ready Site (.zip)
+                </span>
+                <span className="text-[10px] ff-text-subtle">
+                  Pre-built — upload to any repo root, zero setup
+                </span>
+              </a>
+              <div className="my-1 border-t ff-border-subtle" />
+              <a
+                href="./forgeflow-studio.zip"
                 download="forgeflow-studio.zip"
                 onClick={() => setOpenMenu(null)}
                 className="flex w-full flex-col gap-0.5 px-3 py-2 text-left ff-hover transition-colors"
               >
-                <span className="text-xs font-semibold ff-text">Download FORGEFLOW App (.zip)</span>
-                <span className="text-[10px] ff-text-subtle">Full source code ready for npm run dev</span>
+                <span className="text-xs font-medium ff-text">Full Source Code (.zip)</span>
+                <span className="text-[10px] ff-text-subtle">Includes src/, docs/, and GitHub workflow</span>
               </a>
               <div className="my-1 border-t ff-border-subtle" />
               <button
